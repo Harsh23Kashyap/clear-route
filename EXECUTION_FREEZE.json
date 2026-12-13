@@ -1,0 +1,14 @@
+{
+  "files": {
+    "PROTOCOL.md": "61038945d0425aa1e0135c03d2b7089d7a1dbaa418baf422150ed279960a0332",
+    "INPUT_FREEZE.json": "c4dedd1e43f8ff35006d5d0090bf02859c7b7ed1bf78a481ff2fc7ca5098bc14",
+    "analysis/check_study.py": "9d47c9c85e26d12edf17bee067e06cb8e7ee93f10c879ab176e4db61059a292f",
+    "analysis/geometry.py": "9aceee8ed4345a4eab407cf5ecd35244d644f42b7f7466135c99cdf72406ce7b",
+    "analysis/preflight.py": "1627c0f5c7755d005e1736e3fe8d56d1c9c80ce3fd4743bbd61f8648d79916a3",
+    "analysis/prepare_inputs.py": "a48c6b6e13576caf93ecdbe9f7bf762dcfb1d26968927e4359db51154ff01531",
+    "analysis/reference.py": "efe57c51a07a5a12187b522d38d8561b6ed9ba9dbc1c92d006f0a83068c510bf",
+    "analysis/routes.py": "7d6285bf3866cdecc53925fdde3d528c3e551e87778df22ea730388cba82c676",
+    "analysis/run_study.py": "93eee1dd71c462c6223e806d6fefa9b4bf7c5f6ea376464210b8c8c62eae0320"
+  },
+  "state": "all methods/checkers frozen before first cohort geometry or route scoring"
+}
