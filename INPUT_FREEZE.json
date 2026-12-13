@@ -1,0 +1,9 @@
+{
+  "files": {
+    "inputs/released-graph.json": "85b249e466cdb5a2376064fe2e4fc897181c8ae17c1325aeafe03d180a3b5bbc",
+    "analysis/prepare_inputs.py": "a48c6b6e13576caf93ecdbe9f7bf762dcfb1d26968927e4359db51154ff01531",
+    "sources/map.dat": "5f5d68f422bdf626276caf57d2da0db0e9a2002bbd0685486cfe7448bfe5564b",
+    "sources/voronoi.dat": "46bed43e02cbd04b83c37c141428fdb1c3b7090c16b57f2a7f288cc2a5191ac8"
+  },
+  "state": "frozen geometry and256queries, no outcomes or method fitting executed"
+}

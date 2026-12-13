@@ -41,6 +41,7 @@
     176,
     34
   ],
-  "format_interpretation": "candidate Fortune e=bisector-id,endpoint-index,endpoint-index; semantics need validation before study",
-  "executed_applet": false
+  "format_interpretation": "statically verified: e=label,zero-based endpoint index,zero-based endpoint index; blank-delimited obstacle polygons",
+  "executed_applet": false,
+  "validation": "FORMAT_VALIDATION.md"
 }
