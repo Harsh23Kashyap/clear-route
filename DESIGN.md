@@ -1,0 +1,11 @@
+# Clear Route application brief
+
+Single job: inspect why a recorded route passes a point test but may fail a finite clearance requirement. Use actualcampusobstaclepolygons/graph/recordedroutes; no fabricatedscancloudorrobotvideo.
+
+Distinct direction: near-white draftingdesk, charcoaltype, warmochre candidatepath and mutedburgundy violationmarkers. QuietAvenir/Verdanabody withGeorgiafigureheadings; dense interactiveSVGmap is the signature, not cardsorabstractblobs. Compactopening:256queries,primary231returned/25unavailable,unknownphysicalunits,one usefulReviewrouteaction. No claim ofphysicalrobot safety.
+
+Workbench: queryindex+previous/next andstatusfilter(all/clearanceunavailable/returned), segmented4methodselector,3marginchoices, actualroutepathoverlay, graphvisibilitytoggle, mapfit/zoomcontrols, finitepathplayback withPause/Nextstep, keyboardstaticmode. Inspectlimitingedge/contactwitness inmapinset andread exactminimumclearance/routecost/availability. Unavailablecase shows controlrouteforcomparison onlyifexplicitlylabelled; neverdrawitascandidateroute.
+
+Cohortchartshows returned/violating/unavailable separately; all256denominatorvisible. Primarynegativeavailabilitytradeofffirst, largemargincostthen details. Export exactquery/maprevision/selectedarm/margin/path/geometryrecords/localnotes. LocalnotesdialogSaveCancelEscape; scientificdatareadonly. Sources/protocol/predicate/mathdetailsprogressivedisclosures.
+
+Validation: independentallrecordsprojection; nativeallquerycontexts/representativeallmethodmargincontrols,actualnotes/export,unavailablefilter,404Retry,phone320/390/tablet800,reducedmotion/keyboardpolicy,dark/lightaxe andmanualgaps. Mapneedslegiblemobileinset andalternativeedgetable. FinalrepoandhostingonlyafterCI; verifyactualPagesartifactandhostedruntimebodies. Nooutreach.

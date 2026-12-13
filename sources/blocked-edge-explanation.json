@@ -1,0 +1,42 @@
+[
+  {
+    "edge_index": 3752,
+    "edge": {
+      "id": 12104,
+      "u": 8038,
+      "v": 7928
+    },
+    "endpoint_coordinates": [
+      [
+        14974.396484,
+        26320.931641
+      ],
+      [
+        14974.396484,
+        26307.011719
+      ]
+    ],
+    "hits": [
+      {
+        "polygon": 0,
+        "segment": 0,
+        "route_parameter": "2232422/6959961"
+      },
+      {
+        "polygon": 0,
+        "segment": 116,
+        "route_parameter": "3649262716051/449119891765815"
+      }
+    ],
+    "interior_intervals": [
+      {
+        "t_low": "3649262716051/449119891765815",
+        "t_high": "2232422/6959961",
+        "interior_polygons": [
+          0
+        ]
+      }
+    ],
+    "scope": "posthoc exact explanation of registered predicate outcome; not an original runtime vulnerability claim"
+  }
+]

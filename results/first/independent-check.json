@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "edges": 3764,
+  "route_records": 3072,
+  "ambiguous_route_margin_records": 0,
+  "reference": "independent parity,parametric rational intersection,Fraction squared distance,separate shortest path",
+  "imports_execution_geometry_or_routes": false
+}

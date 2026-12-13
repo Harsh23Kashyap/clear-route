@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "complete_files_byte_equal": 258,
+  "query_files": 256,
+  "scope": "full3764edgecensusand256queries\u00d73margins\u00d74arms",
+  "excluded_from_byte_comparison": [
+    "independent-check.json",
+    "summary.json",
+    "summary-complete.json"
+  ]
+}
