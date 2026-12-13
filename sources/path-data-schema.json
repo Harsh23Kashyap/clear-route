@@ -1,0 +1,46 @@
+{
+  "record_kinds": {
+    "v": 8710,
+    "e": 3764
+  },
+  "vertices": 8710,
+  "edges": 3764,
+  "edge_columns": 3,
+  "edge_endpoint_index_range": [
+    7,
+    8270
+  ],
+  "map_blank_delimited_blocks": 28,
+  "map_block_sizes": [
+    118,
+    331,
+    301,
+    8,
+    8,
+    7,
+    6,
+    7,
+    9,
+    7,
+    175,
+    20,
+    79,
+    21,
+    9,
+    17,
+    10,
+    15,
+    11,
+    125,
+    20,
+    19,
+    20,
+    17,
+    18,
+    19,
+    176,
+    34
+  ],
+  "format_interpretation": "candidate Fortune e=bisector-id,endpoint-index,endpoint-index; semantics need validation before study",
+  "executed_applet": false
+}

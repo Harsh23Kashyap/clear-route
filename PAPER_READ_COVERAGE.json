@@ -1,0 +1,63 @@
+{
+  "title": "Data Acquisition and View Planning for3-D Modeling Tasks",
+  "pages": 6,
+  "physical_text_lines": 373,
+  "full_text_read_ranges": [
+    [
+      1,
+      180
+    ],
+    [
+      181,
+      373
+    ]
+  ],
+  "scope": "all prose,pseudocode,table,figurecaptions,references; actualfigurespendingvisualinspection",
+  "source_sha256": "8e321b8496b6a5a09cf4a74866641c1436577a7ec933f37c380ec1a86f8ad314",
+  "artifact_review": "pending; no executable reproduction claimed",
+  "visual_inspection_pages": [
+    2,
+    4
+  ],
+  "expanded_journal": {
+    "file": "sources/journal.pdf",
+    "pages": 27,
+    "physical_text_lines": 1100,
+    "read_ranges": [
+      [
+        1,
+        190
+      ],
+      [
+        191,
+        375
+      ],
+      [
+        376,
+        555
+      ],
+      [
+        556,
+        740
+      ],
+      [
+        741,
+        920
+      ],
+      [
+        921,
+        1100
+      ]
+    ],
+    "scope": "all extracted prose,algorithms,tables,figurecaptions,acknowledgments,references; full journal-figure visual review not claimed",
+    "acquisition": "sources/journal-acquisition.json"
+  },
+  "supporting_report": {
+    "url": "https://www.cs.columbia.edu/~pblaer/projects/path_planner/voronoi.html",
+    "full_web_text_read": true,
+    "legacy_applet_executed": false,
+    "released_data_acquisition": "sources/path-data-acquisition.json",
+    "schema": "sources/path-data-schema.json",
+    "format_validation": "pending"
+  }
+}
