@@ -4,3 +4,4 @@ __pycache__/
 sources/*.pdf
 sources/*.txt
 sources/*.png
+sources/*.class
