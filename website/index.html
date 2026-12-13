@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Clear Route — inspect a path’s clearance</title>
+    <meta
+      name="description"
+      content="A source-bound review of route clearance on Paul Blaer’s released campus map and graph."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#review">Skip to route review</a>
+    <header>
+      <a class="brand" href="#"
+        >Clear Route
+        <svg viewBox="0 0 40 30" aria-hidden="true">
+          <path
+            d="M2 25H12V5H27V25H38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+          />
+          <circle cx="2" cy="25" r="3" fill="currentColor" /></svg
+      ></a>
+      <nav aria-label="Main">
+        <a href="#review">Map desk</a><a href="#findings">The trade-off</a
+        ><a href="https://github.com/Harsh23Kashyap/clear-route">Repository</a>
+      </nav>
+      <button id="theme" aria-label="Switch to dark theme">Dark</button>
+    </header>
+    <main id="ui-content">
+      <section class="intro">
+        <p class="eyebrow">A route-review extension of Paul Blaer’s work</p>
+        <h1>A path can fit a point.<br />Can it fit the margin?</h1>
+        <div class="opening">
+          <p>
+            On the released campus graph, clearance checking returned
+            <strong>231 of 256 routes</strong> at the primary margin. It
+            rejected inadequate routes; it did not find useful detours at that
+            setting.
+          </p>
+          <a class="action" href="#review"
+            >Review a recorded route <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <p class="scope">
+          Historic map · Unknown physical units · No physical robot safety claim
+        </p>
+      </section>
+      <section id="review">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The map desk</p>
+            <h2>Follow the geometry.</h2>
+          </div>
+          <button id="font" aria-pressed="false">Larger text</button>
+        </div>
+        <p id="status" role="status">Loading study index…</p>
+        <div id="app" hidden>
+          <div class="filters">
+            <label
+              >Clearance outcome<select id="filter">
+                <option value="all">All 256 queries</option>
+                <option value="returned">Route returned</option>
+                <option value="unavailable">Unavailable</option>
+              </select></label
+            ><label>Recorded query<select id="query"></select></label>
+            <fieldset>
+              <legend>Margin / map diagonal</legend>
+              <label
+                ><input
+                  name="margin"
+                  type="radio"
+                  value="0.0005"
+                />0.0005</label
+              ><label
+                ><input
+                  name="margin"
+                  type="radio"
+                  value="0.001"
+                  checked
+                />0.001</label
+              ><label
+                ><input
+                  name="margin"
+                  type="radio"
+                  value="0.0025"
+                />0.0025</label
+              >
+            </fieldset>
+          </div>
+          <div id="case-body" hidden>
+            <div class="context">
+              <div>
+                <p id="meta" class="eyebrow"></p>
+                <h3 id="case-title"></h3>
+              </div>
+              <div class="buttons">
+                <button id="previous" aria-label="Previous query">←</button
+                ><button id="next-query" aria-label="Next query">→</button
+                ><button id="notes">Review notes</button>
+              </div>
+            </div>
+            <fieldset class="methods">
+              <legend>Route predicate</legend>
+              <label
+                ><input name="arm" type="radio" value="released" />Released
+                graph</label
+              ><label
+                ><input name="arm" type="radio" value="endpoint" />Endpoint
+                only</label
+              ><label
+                ><input name="arm" type="radio" value="segment" />Full-segment
+                point</label
+              ><label
+                ><input
+                  name="arm"
+                  type="radio"
+                  value="clearance"
+                  checked
+                />Finite clearance</label
+              >
+            </fieldset>
+            <p id="verdict" role="status"></p>
+            <div class="map-tools">
+              <div class="buttons">
+                <button id="fit">Fit map</button
+                ><button id="route-view">Fit route</button
+                ><button id="zoom-in" aria-label="Zoom in">+</button
+                ><button id="zoom-out" aria-label="Zoom out">−</button>
+              </div>
+              <div class="toggles">
+                <label
+                  ><input id="show-graph" type="checkbox" />Show released
+                  graph</label
+                ><label id="control-label"
+                  ><input id="show-control" type="checkbox" />Show point-control
+                  comparison</label
+                >
+              </div>
+            </div>
+            <figure>
+              <svg
+                id="map"
+                viewBox="0 0 1000 650"
+                role="img"
+                aria-labelledby="map-title map-description"
+              >
+                <title id="map-title">Recorded campus map and route</title>
+                <desc id="map-description">
+                  Released obstacle polygons and the selected recorded path. A
+                  separate comparison route is labelled when shown; it is never
+                  a finite-clearance result.
+                </desc>
+                <g id="drawing"></g>
+              </svg>
+              <figcaption id="caption"></figcaption>
+            </figure>
+            <div class="playback">
+              <button id="play">Replay saved path</button
+              ><button id="step">Next path step</button>
+              <p id="play-status" role="status"></p>
+            </div>
+            <div class="readout">
+              <div>
+                <p class="eyebrow">Minimum recorded clearance</p>
+                <strong id="clearance"></strong>
+                <p>Fraction of map diagonal, not metres.</p>
+              </div>
+              <div>
+                <p class="eyebrow">Normalized route length</p>
+                <strong id="length"></strong>
+                <p id="availability"></p>
+              </div>
+            </div>
+            <div class="inspection">
+              <div>
+                <h3>Inspect the limiting edge.</h3>
+                <p id="edge-info"></p>
+                <button id="inspect">Focus limiting edge</button>
+              </div>
+              <svg
+                id="inset"
+                viewBox="0 0 500 300"
+                role="img"
+                aria-label="Local geometry around the limiting route edge"
+              >
+                <g id="inset-drawing"></g>
+              </svg>
+            </div>
+            <div id="pair-chart"></div>
+            <details>
+              <summary>Route vertices and exact edge measurements</summary>
+              <div
+                class="table-wrap"
+                tabindex="0"
+                role="region"
+                aria-label="Selected route edge table"
+              >
+                <table>
+                  <caption id="table-caption"></caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Edge index</th>
+                      <th scope="col">Vertices</th>
+                      <th scope="col">Clearance</th>
+                      <th scope="col">Point segment blocked</th>
+                    </tr>
+                  </thead>
+                  <tbody id="edges-table"></tbody>
+                </table>
+              </div>
+            </details>
+            <div class="export-row">
+              <button id="export">Export query and review</button>
+              <p id="export-status" role="status"></p>
+            </div>
+            <p class="boundary">
+              Recorded geometric review on one historic graph. Off-graph
+              connectors, robot dynamics, localization error and physical
+              traversal were not tested.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="findings">
+        <p class="eyebrow">All 256 fixed queries</p>
+        <h2>Rejection has a cost.</h2>
+        <p>
+          At the primary margin, full-segment point checking returned 255
+          routes; 24 violated the clearance requirement. Finite-clearance
+          checking returned 231, with 25 queries unavailable.
+        </p>
+        <div class="primary">
+          <strong>231 returned / 25 unavailable</strong>
+          <p>
+            No margin violations among returned candidate routes. On the shared
+            queries, route lengths were unchanged.
+          </p>
+        </div>
+        <p class="legend">
+          <span class="safe">Within margin</span
+          ><span class="bad">Violates margin</span
+          ><span class="missing">Unavailable</span>
+        </p>
+        <div id="cohort-chart"></div>
+        <p>
+          Bars use the same 256-query denominator. An unavailable route is not a
+          successful route. At the largest margin, 84 queries were unavailable,
+          and some retained routes became longer.
+        </p>
+        <details>
+          <summary>Complete study and validation</summary>
+          <p>
+            The 256 graph-vertex pairs were selected by hashes before geometric
+            scoring. All four predicates share the same released graph and
+            Euclidean edge costs. Margins are 0.0005, 0.001 and 0.0025 of the
+            map’s bounding-box diagonal; physical units are unknown.
+          </p>
+          <p>
+            Independent rational geometry checked 3,764 edges and 3,072 route
+            records. A fresh full execution reproduced 258 complete files byte
+            for byte. No margin or query was tuned after scoring.
+          </p>
+          <div id="totals" class="table-wrap"></div>
+        </details>
+        <details>
+          <summary>One edge that endpoints alone do not resolve</summary>
+          <p>
+            All 3,764 released edges pass the study’s endpoint test.
+            Full-segment checking rejects edge 3752, source label 12104, between
+            vertices 8038 and 7928. An independent rational reconstruction finds
+            an interior interval in polygon 0.
+          </p>
+          <p>
+            This is a statement about the released decimals and fixed obstacle
+            interpretation. It does not establish the original robot’s behavior
+            or a general upstream vulnerability.
+          </p>
+          <button id="witness">Inspect source-edge witness</button>
+        </details>
+        <details>
+          <summary>Sources and what this extends</summary>
+          <p>
+            Blaer and Allen’s view-planning system uses a Voronoi-based path
+            planner to move between scan locations. This project extends that
+            component with a source-bound route-review desk and finite-clearance
+            comparison. Configuration-space checking is established geometry,
+            not a new algorithm.
+          </p>
+          <p>
+            It does not reproduce the complete VuePlan scanner, Fort Jay point
+            clouds, 3D occlusion model or Java applet runtime.
+          </p>
+          <p>
+            <a href="https://www.cs.columbia.edu/~pblaer/papers/iros2007.pdf"
+              >Conference paper</a
+            >
+            ·
+            <a
+              href="https://www.cs.columbia.edu/~allen/PAPERS/blaer_jfr2009.pdf"
+              >Expanded journal paper</a
+            >
+            ·
+            <a href="https://www.cs.columbia.edu/~pblaer/projects/path_planner/"
+              >Author’s path-planner materials</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/clear-route/blob/main/PROTOCOL.md"
+              >Protocol and evidence</a
+            >
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Harsh Kashyap · independent study
+      <a href="https://github.com/Harsh23Kashyap/clear-route"
+        >Code and saved evidence ↗</a
+      >
+    </footer>
+    <dialog id="note-dialog">
+      <form method="dialog">
+        <h2>Review this query</h2>
+        <p id="note-key"></p>
+        <label>Your notes<textarea id="note-text" rows="5"></textarea></label>
+        <p>Stored in this browser only; included in the export.</p>
+        <div class="dialog-actions">
+          <button value="cancel">Cancel</button
+          ><button id="save" value="save">Save notes</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
